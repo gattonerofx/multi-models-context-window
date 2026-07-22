@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kilo-memory"
+version = "0.1.0"
+description = "A private, local MCP memory server for Kilo Code sessions"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "Kilo Memory contributors"}]
+license = {text = "MIT"}
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Operating System :: OS Independent",
+]
+dependencies = []
+
+[project.scripts]
+kilo-memory = "kilo_memory.cli:main"
+kilo-memory-mcp = "kilo_memory.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+kilo_memory = ["py.typed"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]

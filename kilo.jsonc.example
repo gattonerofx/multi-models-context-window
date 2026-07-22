@@ -1,0 +1,27 @@
+{
+  // Register this server in the Kilo Code configuration for a project.
+  // `kilo-memory-mcp` is available after: python -m pip install -e .
+  "mcpServers": {
+    "kilo-memory": {
+      "command": "kilo-memory-mcp",
+      "args": [
+        "--project-root",
+        "/absolute/path/to/your/project"
+      ],
+      "env": {
+        "KILO_MEMORY_DATA_DIR": "~/.config/kilo-memory"
+      }
+    }
+  }
+}
+
+// Without an editable install, use this form instead:
+// {
+//   "mcpServers": {
+//     "kilo-memory": {
+//       "command": "python",
+//       "args": ["-m", "kilo_memory.server", "--project-root", "/absolute/path/to/your/project"],
+//       "env": {"PYTHONPATH": "/absolute/path/to/multi-models-context-window/src"}
+//     }
+//   }
+// }
